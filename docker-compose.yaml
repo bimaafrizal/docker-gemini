@@ -1,0 +1,16 @@
+version: '3.8'  # Versi format docker-compose
+
+services:
+  # Layanan 1: Aplikasi Python kita
+  web-app:
+    build: .             # Build image dari Dockerfile di folder ini (.)
+    ports:
+      - "5000:5000"      # Mapping port (Laptop:Container)
+    volumes:
+      - .:/app           # Fitur Keren: Hot Reload! (Folder laptop -> Folder container)
+
+  # Layanan 2: Database (Contoh)
+  database:
+    image: postgres:13   # Kita pakai image jadi, tidak perlu build
+    environment:
+      POSTGRES_PASSWORD: passwordrahasia  # Password DB (wajib untuk Postgres)
